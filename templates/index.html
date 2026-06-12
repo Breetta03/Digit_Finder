@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digit Finder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">DIGIT FINDER</h1>
+
+        <p class="subtitle">
+            AI-Powered Handwritten Digit Recognition System
+        </p>
+
+        <div class="cards">
+
+            <!-- Upload Card -->
+            <div class="card">
+
+                <h2>📤 Upload Digit Image</h2>
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    <input type="file"
+                           name="image"
+                           accept="image/*"
+                           required>
+
+                    <button type="submit">
+                        Predict Digit
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Draw Card -->
+            <div class="card">
+
+                <h2>✏️ Draw Digit</h2>
+
+                <canvas id="digitCanvas"
+        width="280"
+        height="280">
+</canvas>
+
+<div class="canvas-buttons">
+
+    <button type="button"
+            id="predictCanvas">
+        Predict
+    </button>
+
+    <button type="button"
+            id="clearCanvas">
+        Clear
+    </button>
+
+</div>
+
+<div id="canvasPrediction"></div>
+
+            </div>
+
+        </div>
+
+        {% if prediction is not none %}
+
+        <div class="result-card">
+
+            <h2>Prediction Result</h2>
+
+            <div class="digit" id="spokenDigit">
+
+    {{ prediction }}
+
+</div>
+
+<button type="button"
+        onclick="speakDigit('{{ prediction }}')">
+
+    🔊 Speak
+
+</button>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+<script src="{{ url_for('static',
+                        filename='script.js') }}">
+</script>
+</body>
+</html>
